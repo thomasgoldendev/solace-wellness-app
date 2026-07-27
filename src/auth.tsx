@@ -25,6 +25,7 @@ type AuthValue = {
   resendConfirmation: (email: string) => Promise<Result>
   updatePassword: (password: string) => Promise<Result>
   updateEmail: (email: string) => Promise<Result>
+  deleteAccount: () => Promise<Result>
   signOut: () => Promise<void>
   clearRecovering: () => void
 }
@@ -113,6 +114,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!access_token) return { error: 'No session returned.' }
       const { error: sessErr } = await supabase.auth.setSession({ access_token, refresh_token })
       return sessErr ? { error: sessErr.message } : {}
+    },
+    deleteAccount: async () => {
+      const { error } = await supabase.functions.invoke('delete-account')
+      if (error) return { error: error.message }
+      log.event('account_deleted')
+      await supabase.auth.signOut()
+      setSession(null)
+      return {}
     },
     signOut: async () => {
       log.event('signed_out')

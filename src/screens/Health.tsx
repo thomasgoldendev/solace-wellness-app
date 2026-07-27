@@ -144,6 +144,9 @@ export default function Health() {
               <Text style={{ color: C.muted, fontSize: 11, marginTop: 6, fontFamily: FONT.medium }}>{timeAgo(latest.at)}</Text>
             </View>
           ) : null}
+          <Text style={{ color: C.muted, fontSize: 11, marginTop: 12, fontFamily: FONT.medium, lineHeight: 16 }}>
+            ⚠️ AI-generated — may be imperfect or inaccurate. General wellness encouragement only, not medical advice.
+          </Text>
         </View>
       </View>
 

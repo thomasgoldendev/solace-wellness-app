@@ -103,6 +103,7 @@ type State = {
   clearAll: () => void
   resetAll: () => void
   seedDemo: () => void
+  wipeLocal: () => void
 }
 
 export const useStore = create<State>()(
@@ -174,6 +175,12 @@ export const useStore = create<State>()(
           return { habits: [...s.habits, ...extra] }
         }),
       resetAll: () => set({ habits: SEED }),
+      // Reset all local user data (used after account deletion).
+      wipeLocal: () =>
+        set({
+          habits: [], profileName: '', health: EMPTY_HEALTH, goals: [], focus: '',
+          insights: [], workouts: [], onboarded: false, plus: false,
+        }),
     }),
     { name: 'vitalis-habits-v1', storage: createJSONStorage(() => AsyncStorage) },
   ),

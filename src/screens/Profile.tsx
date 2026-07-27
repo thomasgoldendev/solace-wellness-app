@@ -59,10 +59,18 @@ export default function Profile() {
   const setNotificationsEnabled = useStore((st) => st.setNotificationsEnabled)
   const clearAll = useStore((st) => st.clearAll)
   const seedDemo = useStore((st) => st.seedDemo)
+  const wipeLocal = useStore((st) => st.wipeLocal)
   const plus = useStore((st) => st.plus)
   const setPlus = useStore((st) => st.setPlus)
   const openPaywall = useStore((st) => st.openPaywall)
-  const { user, signOut, configured } = useAuth()
+  const { user, signOut, configured, deleteAccount } = useAuth()
+
+  const handleDeleteAccount = async () => {
+    const res = await deleteAccount()
+    if (res.error) return res
+    wipeLocal()
+    return {}
+  }
 
   if (sub === 'edit') return <EditProfile onBack={() => setSub('main')} />
   if (sub === 'health') return <HealthScreen onBack={() => setSub('main')} />
@@ -83,7 +91,7 @@ export default function Profile() {
       </ScrollView>
     )
   }
-  if (sub === 'privacy') return <PrivacyScreen onBack={() => setSub('main')} onClear={clearAll} onSeed={seedDemo} configured={configured} />
+  if (sub === 'privacy') return <PrivacyScreen onBack={() => setSub('main')} onClear={clearAll} onSeed={seedDemo} onDeleteAccount={handleDeleteAccount} hasAccount={!!user} configured={configured} />
   if (sub === 'help') return <HelpScreen onBack={() => setSub('main')} />
   if (sub === 'changepw') return <ChangePassword onBack={() => setSub('main')} />
   if (sub === 'changeemail') return <ChangeEmail onBack={() => setSub('main')} />
@@ -211,17 +219,29 @@ function HealthScreen({ onBack }: { onBack: () => void }) {
   )
 }
 
-function PrivacyScreen({ onBack, onClear, onSeed, configured }: { onBack: () => void; onClear: () => void; onSeed: () => void; configured: boolean }) {
+function PrivacyScreen({ onBack, onClear, onSeed, onDeleteAccount, hasAccount, configured }:
+  { onBack: () => void; onClear: () => void; onSeed: () => void; onDeleteAccount: () => Promise<{ error?: string }>; hasAccount: boolean; configured: boolean }) {
   const C = useColors()
   const s = makeStyles(C)
   const [confirm, setConfirm] = useState(false)
   const [done, setDone] = useState(false)
   const [seeded, setSeeded] = useState(false)
+  const [delConfirm, setDelConfirm] = useState(false)
+  const [delBusy, setDelBusy] = useState(false)
+  const [delErr, setDelErr] = useState('')
   const handle = () => {
     if (!confirm) { setConfirm(true); return }
     onClear(); setConfirm(false); setDone(true)
   }
   const seed = () => { onSeed(); setSeeded(true) }
+  const del = async () => {
+    if (!delConfirm) { setDelConfirm(true); return }
+    setDelBusy(true); setDelErr('')
+    const res = await onDeleteAccount()
+    setDelBusy(false)
+    if (res.error) { setDelErr(res.error); setDelConfirm(false) }
+    // On success the session clears and the app returns to the sign-in screen.
+  }
   return (
     <ScrollView contentContainerStyle={{ padding: 20 }} showsVerticalScrollIndicator={false}>
       <SubHeader title="Privacy & Data" onBack={onBack} />
@@ -252,8 +272,22 @@ function PrivacyScreen({ onBack, onClear, onSeed, configured }: { onBack: () => 
         ? <Text style={{ color: C.success, fontFamily: FONT.semibold, fontSize: 14 }}>✓ All habit data deleted.</Text>
         : <PrimaryButton label={confirm ? 'Tap again to permanently delete' : 'Delete all habit data'} onPress={handle} variant="danger" />}
       <Text style={{ color: C.muted, fontSize: 12, marginTop: 12, fontFamily: FONT.medium }}>
-        This clears your habits and check-ins everywhere. To delete your whole account, sign out and contact support.
+        This clears your habits and check-ins everywhere, but keeps your account.
       </Text>
+
+      {hasAccount && (
+        <>
+          <View style={{ height: 20 }} />
+          {delBusy
+            ? <ActivityIndicator color={C.error} />
+            : <PrimaryButton label={delConfirm ? 'Tap again to permanently delete account' : 'Delete my account'} onPress={del} variant="danger" />}
+          {delErr ? <Text style={{ color: C.error, fontFamily: FONT.medium, fontSize: 13, marginTop: 10 }}>{delErr}</Text> : null}
+          <Text style={{ color: C.muted, fontSize: 12, marginTop: 12, fontFamily: FONT.medium }}>
+            Permanently deletes your account and all associated data (habits, profile, insights). This cannot be undone.
+            You can also request deletion at siddiqui21shifa@gmail.com.
+          </Text>
+        </>
+      )}
     </ScrollView>
   )
 }

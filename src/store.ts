@@ -77,6 +77,10 @@ type State = {
   goals: string[]
   focus: string // Home dashboard focus category ('' = All)
   setFocus: (f: string) => void
+  location: string // free-text city/region (optional)
+  climate: string // '' | 'Tropical' | 'Hot & dry' | 'Temperate' | 'Cold'
+  setLocation: (v: string) => void
+  setClimate: (v: string) => void
   insights: Insight[]
   addInsight: (text: string) => void
   clearInsights: () => void
@@ -118,6 +122,10 @@ export const useStore = create<State>()(
       goals: [],
       focus: '',
       setFocus: (f) => set({ focus: f }),
+      location: '',
+      climate: '',
+      setLocation: (v) => set({ location: v }),
+      setClimate: (v) => set({ climate: v }),
       insights: [],
       addInsight: (text) =>
         set((s) => ({ insights: [{ text, at: new Date().toISOString() }, ...s.insights].slice(0, MAX_INSIGHTS) })),
@@ -179,7 +187,7 @@ export const useStore = create<State>()(
       wipeLocal: () =>
         set({
           habits: [], profileName: '', health: EMPTY_HEALTH, goals: [], focus: '',
-          insights: [], workouts: [], onboarded: false, plus: false,
+          location: '', climate: '', insights: [], workouts: [], onboarded: false, plus: false,
         }),
     }),
     { name: 'vitalis-habits-v1', storage: createJSONStorage(() => AsyncStorage) },

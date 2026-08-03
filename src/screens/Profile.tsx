@@ -172,18 +172,40 @@ export default function Profile() {
   )
 }
 
+const CLIMATES = ['Tropical', 'Hot & dry', 'Temperate', 'Cold']
+
 function EditProfile({ onBack }: { onBack: () => void }) {
   const C = useColors()
   const s = makeStyles(C)
   const profileName = useStore((st) => st.profileName)
   const setProfileName = useStore((st) => st.setProfileName)
+  const location = useStore((st) => st.location)
+  const setLocation = useStore((st) => st.setLocation)
+  const climate = useStore((st) => st.climate)
+  const setClimate = useStore((st) => st.setClimate)
   const [name, setName] = useState(profileName)
-  const save = () => { setProfileName(name.trim()); onBack() }
+  const [loc, setLoc] = useState(location)
+  const [clim, setClim] = useState(climate)
+  const save = () => { setProfileName(name.trim()); setLocation(loc.trim()); setClimate(clim); onBack() }
   return (
     <ScrollView contentContainerStyle={{ padding: 20 }} showsVerticalScrollIndicator={false}>
       <SubHeader title="Edit Profile" onBack={onBack} />
       <View style={s.card2}>
         <Field label="Display name" value={name} onChangeText={setName} placeholder="Your name" />
+        <Field label="Location (city / region)" value={loc} onChangeText={setLoc} placeholder="e.g. Lusaka" />
+        <Text style={s.label}>Climate</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {CLIMATES.map((c) => (
+            <Pressable key={c} onPress={() => setClim(clim === c ? '' : c)}
+              accessibilityRole="button" accessibilityLabel={c} accessibilityState={{ selected: clim === c }}
+              style={[s.climateChip, clim === c ? { backgroundColor: C.primary, borderColor: C.primary } : { borderColor: C.muted + '33' }]}>
+              <Text style={{ fontSize: 13, fontFamily: FONT.bold, color: clim === c ? C.white : C.muted }}>{c}</Text>
+            </Pressable>
+          ))}
+        </View>
+        <Text style={{ color: C.muted, fontSize: 12, marginTop: 10, fontFamily: FONT.medium }}>
+          Your climate helps the AI coach tailor tips (hydration, sun timing, warmth) to where you live.
+        </Text>
         <View style={{ height: 18 }} />
         <PrimaryButton label="Save" onPress={save} />
       </View>
@@ -416,4 +438,5 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   menuRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 15, borderBottomWidth: 1, borderBottomColor: C.muted + '22' },
   label: { fontSize: 13, fontFamily: FONT.bold, color: C.muted, marginTop: 14, marginBottom: 6 },
   input: { backgroundColor: C.canvas, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, fontFamily: FONT.sans, color: C.ink, borderWidth: 1, borderColor: C.muted + '33' },
+  climateChip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1 },
 })

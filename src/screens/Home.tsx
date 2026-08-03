@@ -3,8 +3,18 @@ import { cardShadow, FONT, type Palette } from '../theme'
 import { useColors } from '../useColors'
 import { Ring, HabitRow, EmptyState, Chip } from '../ui'
 import { useStore } from '../store'
+import { useAuth } from '../auth'
 import { usePullRefresh } from '../sync'
 import { computeStats, isDoneToday, isDueToday } from '../streaks'
+
+// Greeting based on the phone's local time.
+function greeting(): string {
+  const h = new Date().getHours()
+  if (h < 12) return 'Good morning'
+  if (h < 17) return 'Good afternoon'
+  return 'Good evening'
+}
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 // Your "wellness plant" grows as your best streak climbs — a gentle reason to
 // return each day. Stages are keyed off the best current streak across habits.
@@ -31,7 +41,9 @@ export default function Home() {
   const { refreshing, onRefresh } = usePullRefresh()
   const habits = useStore((s) => s.habits).filter((h) => !h.archived)
   const toggle = useStore((s) => s.toggleToday)
-  const name = useStore((s) => s.profileName) || 'Friend'
+  const { user } = useAuth()
+  const profileName = useStore((s) => s.profileName)
+  const name = profileName || (user?.email ? cap(user.email.split('@')[0]) : 'Friend')
   const focus = useStore((s) => s.focus)
   const setFocus = useStore((s) => s.setFocus)
 
@@ -64,7 +76,7 @@ export default function Home() {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={C.primary} colors={[C.primary]} />}>
       <View style={[s.rowBetween, { marginBottom: 18 }]}>
         <View>
-          <Text style={{ color: C.muted, fontSize: 14 }}>Good morning 🌿</Text>
+          <Text style={{ color: C.muted, fontSize: 14 }}>{greeting()} 🌿</Text>
           <Text style={s.h1}>{name}</Text>
         </View>
         <View style={s.avatar}><Text style={{ color: C.white, fontSize: 18, fontWeight: '700' }}>{name[0].toUpperCase()}</Text></View>

@@ -84,6 +84,7 @@ Deno.serve(async (req) => {
   let fast = false
   let rate7: number | null = null
   let workouts7: { sessions: number; minutes: number } | null = null
+  let climate: string | null = null
   try {
     const body = await req.json()
     habits = Array.isArray(body?.habits) ? body.habits.slice(0, MAX_HABITS) : []
@@ -93,6 +94,7 @@ Deno.serve(async (req) => {
     workouts7 = body?.workouts7 && typeof body.workouts7.sessions === "number"
       ? { sessions: body.workouts7.sessions, minutes: body.workouts7.minutes }
       : null
+    climate = typeof body?.climate === "string" ? body.climate.slice(0, 40) : null
   } catch {
     return json({ error: "Invalid request body." }, 400)
   }
@@ -117,6 +119,9 @@ Deno.serve(async (req) => {
   const workoutLine = workouts7 && workouts7.sessions > 0
     ? `\nWorkouts this week: ${workouts7.sessions} session(s), ${workouts7.minutes} min total.`
     : ""
+  const climateLine = climate
+    ? `\nThey live in a ${climate} climate — tailor practical advice to it (e.g. hot/tropical: hydration, sun timing, heat; cold: warmth, movement, daylight/vitamin D).`
+    : ""
 
   try {
     const anthropic = new Anthropic({ apiKey })
@@ -132,7 +137,7 @@ Deno.serve(async (req) => {
         "4. End with ONE concrete micro-action for tomorrow — a single small step, not a list.\n" +
         "This is general wellness encouragement, NOT medical advice — never diagnose or prescribe.",
       messages: [
-        { role: "user", content: `My habits this week:\n${summary}${rateLine}${workoutLine}${goalLine}\n\nGive me my personalized insight.` },
+        { role: "user", content: `My habits this week:\n${summary}${rateLine}${workoutLine}${climateLine}${goalLine}\n\nGive me my personalized insight.` },
       ],
     })
     const insight = msg.content

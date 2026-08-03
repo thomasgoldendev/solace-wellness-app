@@ -58,7 +58,7 @@ export async function getAIInsight(
 
   log.event('ai_insight_requested', { habitCount: habits.length, fast: !!opts.fast, rate7: rate7 ?? -1 })
   const { data, error } = await supabase.functions.invoke('ai-insight', {
-    body: { habits: payload, goals, fast: !!opts.fast, rate7, workouts7 },
+    body: { habits: payload, goals, fast: !!opts.fast, rate7, workouts7, climate: state.climate || null },
   })
   if (error) { log.error(error, { where: 'ai-insight' }); return { error: error.message } }
   if (data?.error) return { error: data.error }

@@ -1,22 +1,22 @@
 {
   "expo": {
-    "name": "Vitalis",
-    "slug": "vitalis-app",
-    "scheme": "vitalis",
+    "name": "Solace",
+    "slug": "solace-app",
+    "scheme": "solace",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.shifa.vitalis",
+      "bundleIdentifier": "com.solace.app",
       "buildNumber": "1"
     },
     "android": {
-      "package": "com.shifa.vitalis",
+      "package": "com.solace.app",
       "versionCode": 5,
       "adaptiveIcon": {
-        "backgroundColor": "#1B4332",
+        "backgroundColor": "#0F172A",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
@@ -33,9 +33,9 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 180,
           "resizeMode": "contain",
-          "backgroundColor": "#1B4332",
+          "backgroundColor": "#0F172A",
           "dark": {
-            "backgroundColor": "#0D1F17"
+            "backgroundColor": "#0C1220"
           }
         }
       ],
@@ -45,20 +45,12 @@
       [
         "expo-notifications",
         {
-          "color": "#2D6A4F"
+          "color": "#C85A32"
         }
       ]
     ],
-    "extra": {
-      "eas": {
-        "projectId": "ae934843-ea8a-4c32-b861-acd891f70a64"
-      }
-    },
     "runtimeVersion": {
       "policy": "appVersion"
-    },
-    "updates": {
-      "url": "https://u.expo.dev/ae934843-ea8a-4c32-b861-acd891f70a64"
     }
   }
 }

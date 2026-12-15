@@ -1,6 +1,6 @@
-# Vitalis — Roadmap
+# Solace — Roadmap
 
-Where Vitalis is headed. Kept intentionally focused — shipping a solid v1 beats a
+Where Solace is headed. Kept intentionally focused — shipping a solid v1 beats a
 sprawling backlog.
 
 ## Now — v1.0 (launch)
@@ -28,9 +28,9 @@ These are tracked so the decision is explicit, not forgotten:
 - **Microservices / self-managed infra** — managed Supabase + EAS covers scaling.
 
 ## Business / growth (lightweight)
-- Brand + green design system: ✅ established
+- Brand + terracotta/navy design system: ✅ established
 - Store listing + screenshots: ✅ drafted (`STORE_LISTING.md`)
-- Feedback loop: in-app "Report a bug" / "Contact support" → email
+- Help & FAQ: in-app FAQ screen in Profile
 - Early growth: share with peers, gather reviews, iterate on retention
 
 ## How work is tracked

@@ -1,4 +1,4 @@
--- Vitalis — database schema + Row-Level Security
+-- Solace — database schema + Row-Level Security
 -- Every user can only read/write their OWN habits (enforced by RLS).
 
 create table if not exists public.habits (

@@ -1,4 +1,4 @@
-project_id = "vitalis-app"
+project_id = "solace-app"
 
 [functions.ai-insight]
 verify_jwt = true

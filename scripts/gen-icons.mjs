@@ -1,49 +1,98 @@
-// Generates Vitalis app icon assets from an inline SVG lotus. Run: node scripts/gen-icons.mjs
+// Generates Solace app icon assets from an inline SVG rising-sun & horizon mark.
+// Run: node scripts/gen-icons.mjs
 import sharp from 'sharp'
-import { mkdirSync } from 'fs'
 
-const C = { forest: '#1B4332', primary: '#2D6A4F', mint: '#95D5B2', secondary: '#52B788', gold: '#FFD166', cream: '#FFF6E0' }
-const CX = 512, CY = 512
+const C = {
+  navyTop: '#1E2B48',
+  navyBottom: '#0F172A',
+  terracotta: '#D9603B',
+  coral: '#E87A50',
+  amber: '#F4A261',
+  gold: '#FFD08A',
+  cream: '#FFF5EB',
+}
 
-function petalRing(radius, halfW, fill, count = 8, offset = 0) {
-  const tip = CY - radius
-  const mid = (CY + tip) / 2
-  const d = `M${CX},${CY} Q ${CX - halfW},${mid} ${CX},${tip} Q ${CX + halfW},${mid} ${CX},${CY} Z`
-  let g = ''
-  for (let i = 0; i < count; i++) {
-    const a = offset + i * (360 / count)
-    g += `<path d="${d}" fill="${fill}" transform="rotate(${a} ${CX} ${CY})"/>`
+function solaceMark(mono = false) {
+  if (mono) {
+    return `
+      <defs>
+        <clipPath id="aboveHorizon">
+          <rect x="0" y="0" width="1024" height="580"/>
+        </clipPath>
+      </defs>
+      <!-- Outer dawn arc -->
+      <path d="M 224 568 A 288 288 0 0 1 800 568" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" opacity="0.55"/>
+      <!-- Rising sun half-disc -->
+      <circle cx="512" cy="580" r="196" fill="#FFFFFF" clip-path="url(#aboveHorizon)"/>
+      <!-- Horizon line -->
+      <rect x="196" y="612" width="632" height="30" rx="15" fill="#FFFFFF"/>
+      <!-- Calm reflection bars -->
+      <rect x="304" y="676" width="416" height="24" rx="12" fill="#FFFFFF" opacity="0.8"/>
+      <rect x="404" y="734" width="216" height="20" rx="10" fill="#FFFFFF" opacity="0.55"/>
+    `
   }
-  return g
+
+  return `
+    <defs>
+      <linearGradient id="sunGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+        <stop offset="0%" stop-color="${C.gold}"/>
+        <stop offset="52%" stop-color="${C.amber}"/>
+        <stop offset="100%" stop-color="${C.terracotta}"/>
+      </linearGradient>
+      <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="${C.terracotta}" stop-opacity="0.35"/>
+        <stop offset="50%" stop-color="${C.gold}" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="${C.terracotta}" stop-opacity="0.35"/>
+      </linearGradient>
+      <radialGradient id="glow" cx="50%" cy="56%" r="44%">
+        <stop offset="0%" stop-color="${C.amber}" stop-opacity="0.28"/>
+        <stop offset="65%" stop-color="${C.terracotta}" stop-opacity="0.08"/>
+        <stop offset="100%" stop-color="${C.navyBottom}" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="aboveHorizon">
+        <rect x="0" y="0" width="1024" height="580"/>
+      </clipPath>
+    </defs>
+    <!-- Subtle warm dawn glow -->
+    <circle cx="512" cy="560" r="390" fill="url(#glow)"/>
+    <!-- Concentric dawn horizon arc -->
+    <path d="M 224 568 A 288 288 0 0 1 800 568" fill="none" stroke="url(#arcGrad)" stroke-width="24" stroke-linecap="round"/>
+    <!-- Rising sun orb -->
+    <circle cx="512" cy="580" r="196" fill="url(#sunGrad)" clip-path="url(#aboveHorizon)"/>
+    <!-- Crisp horizon line -->
+    <rect x="196" y="612" width="632" height="28" rx="14" fill="${C.cream}"/>
+    <!-- Warm reflection ripples -->
+    <rect x="304" y="676" width="416" height="22" rx="11" fill="${C.amber}" opacity="0.88"/>
+    <rect x="404" y="732" width="216" height="18" rx="9" fill="${C.terracotta}" opacity="0.9"/>
+  `
 }
 
-function lotus(mono = false) {
-  const c = mono
-    ? { o: '#FFFFFF', m: '#FFFFFF', i: '#FFFFFF', c1: '#FFFFFF', c2: '#FFFFFF' }
-    : { o: C.mint, m: C.secondary, i: C.gold, c1: C.cream, c2: C.gold }
-  return (
-    petalRing(360, 64, c.o, 8, 0) +
-    petalRing(270, 52, c.m, 8, 22.5) +
-    petalRing(185, 40, c.i, 8, 0) +
-    `<circle cx="${CX}" cy="${CY}" r="48" fill="${c.c1}"/>` +
-    (mono ? '' : `<circle cx="${CX}" cy="${CY}" r="20" fill="${c.c2}"/>`)
-  )
-}
+const wrap = (inner) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">${inner}</svg>`
 
-const wrap = (inner) => `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">${inner}</svg>`
-const scaled = (s) => `<g transform="translate(${512 - 512 * s}, ${512 - 512 * s}) scale(${s})">${lotus()}</g>`
+const scaled = (s, mono = false) =>
+  `<g transform="translate(${512 - 512 * s}, ${512 - 512 * s}) scale(${s})">${solaceMark(mono)}</g>`
 
-// 1) Main icon — green gradient bg + lotus
-const icon = wrap(`
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="${C.primary}"/><stop offset="1" stop-color="${C.forest}"/>
-  </linearGradient></defs>
-  <rect width="1024" height="1024" fill="url(#g)"/>${scaled(0.82)}`)
+const bgGrad = `
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${C.navyTop}"/>
+      <stop offset="100%" stop-color="${C.navyBottom}"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+`
 
-const foreground = wrap(scaled(0.62))            // Android adaptive safe zone
-const monochrome = wrap(`<g transform="translate(${512 - 512 * 0.62}, ${512 - 512 * 0.62}) scale(0.62)">${lotus(true)}</g>`)
-const splash = wrap(scaled(0.7))
-const adaptiveBg = wrap(`<rect width="1024" height="1024" fill="${C.forest}"/>`)
+// 1) Main icon — deep navy gradient + rising sun mark
+const icon = wrap(`${bgGrad}${scaled(0.92)}`)
+// 2) Android adaptive foreground (safe zone)
+const foreground = wrap(scaled(0.68))
+// 3) Android themed monochrome icon
+const monochrome = wrap(scaled(0.68, true))
+// 4) Splash icon (transparent bg; background color comes from app.json)
+const splash = wrap(scaled(0.76))
+// 5) Android adaptive solid background
+const adaptiveBg = wrap(`<rect width="1024" height="1024" fill="${C.navyBottom}"/>`)
 
 const A = './assets'
 await Promise.all([
@@ -54,4 +103,4 @@ await Promise.all([
   sharp(Buffer.from(splash)).png().toFile(`${A}/splash-icon.png`),
   sharp(Buffer.from(icon)).resize(48, 48).png().toFile(`${A}/favicon.png`),
 ])
-console.log('✓ Generated Vitalis icon assets')
+console.log('✓ Generated Solace icon assets')

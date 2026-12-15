@@ -1,4 +1,4 @@
-# Vitalis — App Store & Play Store Listing Copy
+# Solace — App Store & Play Store Listing Copy
 
 Ready-to-paste marketing copy for both stores. Character limits noted so nothing
 gets truncated at submission.
@@ -7,9 +7,9 @@ gets truncated at submission.
 
 ## App name
 
-**Vitalis — Habit & Wellness** (28 chars; App Store name limit is 30)
+**Solace — Habit & Wellness** (28 chars; App Store name limit is 30)
 
-Play Store title (limit 30): **Vitalis: Habit & Wellness**
+Play Store title (limit 30): **Solace: Habit & Wellness**
 
 ---
 
@@ -24,7 +24,7 @@ Play Store title (limit 30): **Vitalis: Habit & Wellness**
 
 ## Promotional text (App Store, limit 170 — updatable without review)
 
-`Start your day with intention. Vitalis makes healthy habits stick with streaks, a clean wellness score, and private AI coaching that actually understands your goals.`
+`Start your day with intention. Solace makes healthy habits stick with streaks, a clean wellness score, and private AI coaching that actually understands your goals.`
 
 ---
 
@@ -36,7 +36,7 @@ Play Store title (limit 30): **Vitalis: Habit & Wellness**
 
 ## Full description (App Store & Play Store)
 
-Vitalis is a calm, beautiful habit tracker built to help you show up for
+Solace is a calm, beautiful habit tracker built to help you show up for
 yourself every day — without the guilt-trips or clutter.
 
 **Build habits that last**
@@ -54,7 +54,7 @@ goals. Your data is analyzed securely on the server — your habits never leave
 your account, and there are no ads and no data selling.
 
 **Gentle reminders**
-Set a reminder time per habit and Vitalis will nudge you at the right moment.
+Set a reminder time per habit and Solace will nudge you at the right moment.
 Turn them all off anytime.
 
 **Yours, and private**
@@ -64,7 +64,7 @@ Turn them all off anytime.
 - Export your full history as JSON whenever you want
 - Full accessibility support (VoiceOver & TalkBack)
 
-Vitalis offers general wellness information only and is not a medical device or a
+Solace offers general wellness information only and is not a medical device or a
 substitute for professional medical advice.
 
 Start small. Stay consistent. Feel the difference. 🌿
@@ -73,7 +73,7 @@ Start small. Stay consistent. Feel the difference. 🌿
 
 ## What's New (release notes — first version)
 
-`The first Vitalis release: habit tracking with streaks, a weekly Wellness Score, a private AI wellness coach, reminders, dark mode, and data export. We'd love your feedback!`
+`The first Solace release: habit tracking with streaks, a weekly Wellness Score, a private AI wellness coach, reminders, dark mode, and data export. We'd love your feedback!`
 
 ---
 

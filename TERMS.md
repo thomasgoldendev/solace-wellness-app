@@ -1,14 +1,14 @@
-# Terms of Service — Vitalis
+# Terms of Service — Solace
 
 _Last updated: 30 June 2026_
 
-By using the Vitalis app ("the app"), you agree to these terms. If you do not agree, please don't use the app.
+By using the Solace app ("the app"), you agree to these terms. If you do not agree, please don't use the app.
 
 ## 1. The service
-Vitalis is a personal wellness and habit-tracking app. We provide it "as is" and may add, change, or remove features over time.
+Solace is a personal wellness and habit-tracking app. We provide it "as is" and may add, change, or remove features over time.
 
 ## 2. Not medical advice
-Vitalis offers **general wellness information and motivation only**. It is **not medical advice**, diagnosis, or treatment, and is not a substitute for a qualified healthcare professional. The AI-generated insights are informational. Always consult a professional before making health decisions. You use any information from the app at your own discretion and risk.
+Solace offers **general wellness information and motivation only**. It is **not medical advice**, diagnosis, or treatment, and is not a substitute for a qualified healthcare professional. The AI-generated insights are informational. Always consult a professional before making health decisions. You use any information from the app at your own discretion and risk.
 
 ## 3. Your account
 - You're responsible for keeping your login credentials secure and for activity under your account.
@@ -28,10 +28,7 @@ We aim to keep the app available but don't guarantee uninterrupted or error-free
 You may stop using the app and delete your account at any time. We may suspend or terminate access if these terms are violated.
 
 ## 8. Limitation of liability
-To the maximum extent permitted by law, Vitalis and its developer are not liable for any indirect, incidental, or consequential damages, or for decisions made based on the app's content. The app is provided without warranties of any kind.
+To the maximum extent permitted by law, Solace and its developer are not liable for any indirect, incidental, or consequential damages, or for decisions made based on the app's content. The app is provided without warranties of any kind.
 
 ## 9. Changes
 We may update these terms; continued use after changes means you accept them. The "Last updated" date reflects the latest version.
-
-## 10. Contact
-Questions: **siddiqui21shifa@gmail.com**.

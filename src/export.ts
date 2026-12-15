@@ -8,7 +8,7 @@ export async function exportData(): Promise<{ ok: boolean; error?: string }> {
   try {
     const { habits, profileName, health, goals, insights } = useStore.getState()
     const snapshot = {
-      app: 'Vitalis',
+      app: 'Solace',
       exportedAt: new Date().toISOString(),
       version: 1,
       profileName,
@@ -19,7 +19,7 @@ export async function exportData(): Promise<{ ok: boolean; error?: string }> {
     }
     const json = JSON.stringify(snapshot, null, 2)
     const result = await Share.share({
-      title: 'Vitalis data export',
+      title: 'Solace data export',
       message: json,
     })
     if (result.action === Share.dismissedAction) return { ok: false }

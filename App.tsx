@@ -10,7 +10,7 @@ import { AuthProvider, useAuth } from './src/auth'
 import { useCloudSync, useProfileSync } from './src/sync'
 import { useStore } from './src/store'
 import { syncReminders } from './src/reminders'
-import { Lotus } from './src/Lotus'
+import { SolaceEmblem } from './src/SolaceMark'
 import { ErrorBoundary } from './src/ErrorBoundary'
 import { NavProvider } from './src/nav'
 import { useOnline } from './src/net'
@@ -48,8 +48,8 @@ function Splash() {
   const C = useColors()
   return (
     <View style={[makeStyles(C).shell, { alignItems: 'center', justifyContent: 'center' }]}>
-      <Lotus size={110} color={C.secondary} />
-      <ActivityIndicator color={C.primary} style={{ marginTop: 8 }} />
+      <SolaceEmblem size={110} color={C.secondary} />
+      <ActivityIndicator color={C.primary} style={{ marginTop: 14 }} />
     </View>
   )
 }
@@ -64,8 +64,8 @@ function OfflineBanner() {
   const online = useOnline()
   if (online) return null
   return (
-    <View style={{ backgroundColor: C.warmgold, paddingVertical: 6, paddingHorizontal: 14 }}>
-      <Text style={{ color: C.forest, fontSize: 12, fontFamily: FONT.semibold, textAlign: 'center' }}>
+    <View style={{ backgroundColor: C.gold, paddingVertical: 6, paddingHorizontal: 14 }}>
+      <Text style={{ color: '#131B2E', fontSize: 12, fontFamily: FONT.semibold, textAlign: 'center' }}>
         You’re offline — changes save on your phone and sync when you reconnect.
       </Text>
     </View>

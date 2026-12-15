@@ -32,7 +32,7 @@ async function ensureAndroidChannel(): Promise<void> {
     name: 'Habit reminders',
     importance: Notifications.AndroidImportance.DEFAULT,
     sound: 'default',
-    lightColor: '#2D6A4F',
+    lightColor: '#C85A32',
   })
 }
 
@@ -53,7 +53,7 @@ export async function syncReminders(habits: Habit[]): Promise<void> {
     if (!h.reminderTime) continue
     const [hh, mm] = h.reminderTime.split(':').map(Number)
     if (Number.isNaN(hh) || Number.isNaN(mm)) continue
-    const content = { title: '⏰ Vitalis', body: `Time for "${h.name}" — keep your streak alive!` }
+    const content = { title: '⏰ Solace', body: `Time for "${h.name}" — keep your streak alive!` }
     const scheduledDays = h.days && h.days.length > 0 && h.days.length < 7 ? h.days : null
     if (scheduledDays) {
       // Weekly reminder on each scheduled weekday (expo weekday: 1=Sun..7=Sat).

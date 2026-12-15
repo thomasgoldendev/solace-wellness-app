@@ -1,4 +1,4 @@
-// Vitalis — account deletion (Supabase Edge Function)
+// Solace — account deletion (Supabase Edge Function)
 // Google Play requires an in-app way to delete your account. This deletes the
 // caller's auth user; their habits/profiles/ai_usage rows cascade automatically
 // (FKs use ON DELETE CASCADE). A user can only ever delete themselves — the id

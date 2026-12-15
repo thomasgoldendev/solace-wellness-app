@@ -1,6 +1,6 @@
 import type { AiUsage } from './store'
 
-// --- Vitalis Plus: free-tier limits + entitlement helpers ---------------------
+// --- Solace Plus: free-tier limits + entitlement helpers ----------------------
 // The `plus` flag lives in the store. Today it's a simulated toggle (set from the
 // paywall); when real billing is added, RevenueCat's entitlement will drive it and
 // nothing else here has to change.

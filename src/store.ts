@@ -190,6 +190,6 @@ export const useStore = create<State>()(
           location: '', climate: '', insights: [], workouts: [], onboarded: false, plus: false,
         }),
     }),
-    { name: 'vitalis-habits-v1', storage: createJSONStorage(() => AsyncStorage) },
+    { name: 'solace-habits-v1', storage: createJSONStorage(() => AsyncStorage) },
   ),
 )

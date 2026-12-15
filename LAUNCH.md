@@ -1,14 +1,14 @@
-# Vitalis — Launch Checklist
+# Solace — Launch Checklist
 
 Everything in the app is built. These are the steps only you can do (they need
 your accounts, credentials, or a physical device). Do them roughly in order.
-Run all commands from the project root: `C:\Users\Admin\Desktop\shifa\Projects\vitalis-app`.
+Run all commands from the project root (`solace-app`).
 
 ---
 
 ## 1. Run the database SQL in Supabase
 
-Two tables still need to exist in your Supabase project (`yljlaacacaexsqjfxsyt`):
+Two tables still need to exist in your Supabase project (`<your-project-ref>`):
 `profiles` (settings cloud sync) and `ai_usage` (AI daily quota).
 
 1. Supabase dashboard → **SQL Editor** → **New query**.
@@ -30,10 +30,10 @@ The `ai-insight` function was updated (daily quota + fast model), so redeploy it
 ```bash
 # One-time: log in and link the project (skip if already linked)
 npx supabase login
-npx supabase link --project-ref yljlaacacaexsqjfxsyt
+npx supabase link --project-ref <your-project-ref>
 
 # Set your Anthropic key as a server secret (never goes in the app)
-npx supabase secrets set ANTHROPIC_API_KEY=sk-ant-...your-key...
+npx supabase secrets set ANTHROPIC_API_KEY=<YOUR_ANTHROPIC_API_KEY>
 
 # Deploy
 npx supabase functions deploy ai-insight
@@ -93,11 +93,11 @@ eas submit --platform android --latest
 ```
 
 Notes:
-- Bundle id / package: `com.shifa.vitalis` (already set in `app.json`).
+- Bundle id / package: `com.solace.app` (already set in `app.json`).
 - Native **Google sign-in** needs a real build (it does NOT work in Expo Go).
 - **Sign in with Apple is intentionally NOT included.** Apple's guideline 4.8
   normally requires it when you offer Google sign-in — but that rule is waived
-  because Vitalis also offers first-party email + password sign-in. So the app
+  because Solace also offers first-party email + password sign-in. So the app
   is still App Store–eligible with Google + email only.
 - Fill in the store listings from `STORE_LISTING.md` and upload screenshots
   (capture them on-device — see the screenshot plan in that file).
@@ -108,7 +108,7 @@ Notes:
 
 ## 6. Final pre-launch cleanup
 
-- **Delete the test account** `demo.tester@vitalis-test.com` — Supabase dashboard
+- **Delete the test account** — Supabase dashboard
   → Authentication → Users → delete.
 - **On-device smoke test** (these only work on a physical phone, not web/simulator):
   - Habit reminders actually fire at the set time (expo-notifications).

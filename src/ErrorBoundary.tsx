@@ -2,6 +2,7 @@ import React from 'react'
 import { View, Text, Pressable, StyleSheet } from 'react-native'
 import * as Sentry from '@sentry/react-native'
 import { LIGHT, FONT } from './theme'
+import { SolaceMark } from './SolaceMark'
 
 type Props = { children: React.ReactNode }
 type State = { hasError: boolean }
@@ -16,7 +17,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
-    console.error('Vitalis crashed:', error, info.componentStack)
+    console.error('Solace crashed:', error, info.componentStack)
     Sentry.captureException(error, { extra: { componentStack: info.componentStack } })
   }
 
@@ -24,7 +25,9 @@ export class ErrorBoundary extends React.Component<Props, State> {
     if (!this.state.hasError) return this.props.children
     return (
       <View style={s.wrap}>
-        <Text style={{ fontSize: 46 }}>🌿</Text>
+        <View style={s.badge}>
+          <SolaceMark size={48} />
+        </View>
         <Text style={s.title}>Something went wrong</Text>
         <Text style={s.body}>The app hit an unexpected error. Tap below to try again.</Text>
         <Pressable style={s.btn} onPress={() => this.setState({ hasError: false })}>
@@ -37,6 +40,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
 
 const s = StyleSheet.create({
   wrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32, backgroundColor: LIGHT.canvas },
+  badge: { width: 72, height: 72, borderRadius: 22, backgroundColor: LIGHT.hero, alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: FONT.display, fontSize: 22, color: LIGHT.forest, marginTop: 16 },
   body: { fontFamily: FONT.sans, fontSize: 14, color: LIGHT.muted, textAlign: 'center', marginTop: 8, lineHeight: 20 },
   btn: { backgroundColor: LIGHT.primary, borderRadius: 14, paddingVertical: 13, paddingHorizontal: 28, marginTop: 22 },

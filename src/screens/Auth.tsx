@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { View, Text, TextInput, Pressable, StyleSheet, ScrollView, ActivityIndicator } from 'react-native'
 import { FONT, cardShadow, type Palette } from '../theme'
 import { useColors } from '../useColors'
+import { SolaceMark } from '../SolaceMark'
 import { PrimaryButton } from '../ui'
 import { useAuth } from '../auth'
 
@@ -63,9 +64,9 @@ export default function Auth({ onDemo }: { onDemo: () => void }) {
 
   return (
     <ScrollView contentContainerStyle={s.wrap} keyboardShouldPersistTaps="handled">
-      <View style={s.logo}><Text style={{ fontSize: 34 }}>🌿</Text></View>
-      <Text style={s.brand}>Vitalis</Text>
-      <Text style={s.tagline}>Your health journey, every day.</Text>
+      <View style={s.logo}><SolaceMark size={48} /></View>
+      <Text style={s.brand}>Solace</Text>
+      <Text style={s.tagline}>Build habits, rise every day.</Text>
 
       <View style={s.card}>
         <Text style={s.title}>{title}</Text>
@@ -126,7 +127,7 @@ export default function Auth({ onDemo }: { onDemo: () => void }) {
 
 const makeStyles = (C: Palette) => StyleSheet.create({
   wrap: { flexGrow: 1, justifyContent: 'center', padding: 24, backgroundColor: C.canvas },
-  logo: { width: 70, height: 70, borderRadius: 22, backgroundColor: C.lightmint, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
+  logo: { width: 72, height: 72, borderRadius: 22, backgroundColor: C.hero, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
   brand: { fontFamily: FONT.displayXL, fontSize: 34, color: C.forest, textAlign: 'center', marginTop: 12 },
   tagline: { fontFamily: FONT.sans, fontSize: 14, color: C.muted, textAlign: 'center', marginTop: 4, marginBottom: 24 },
   card: { backgroundColor: C.card, borderRadius: 24, padding: 22, ...cardShadow },

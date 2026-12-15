@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { View, Text, TextInput, StyleSheet, ScrollView, ActivityIndicator } from 'react-native'
 import { FONT, cardShadow, type Palette } from '../theme'
 import { useColors } from '../useColors'
+import { SolaceMark } from '../SolaceMark'
 import { PrimaryButton } from '../ui'
 import { useAuth } from '../auth'
 
@@ -25,7 +26,7 @@ export default function SetNewPassword() {
 
   return (
     <ScrollView contentContainerStyle={s.wrap} keyboardShouldPersistTaps="handled">
-      <View style={s.logo}><Text style={{ fontSize: 34 }}>🌿</Text></View>
+      <View style={s.logo}><SolaceMark size={48} /></View>
       <Text style={s.brand}>Set a new password</Text>
       <View style={s.card}>
         <Text style={s.label}>New password</Text>
@@ -41,7 +42,7 @@ export default function SetNewPassword() {
 
 const makeStyles = (C: Palette) => StyleSheet.create({
   wrap: { flexGrow: 1, justifyContent: 'center', padding: 24, backgroundColor: C.canvas },
-  logo: { width: 70, height: 70, borderRadius: 22, backgroundColor: C.lightmint, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
+  logo: { width: 72, height: 72, borderRadius: 22, backgroundColor: C.hero, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
   brand: { fontFamily: FONT.display, fontSize: 24, color: C.forest, textAlign: 'center', marginTop: 14, marginBottom: 22 },
   card: { backgroundColor: C.card, borderRadius: 24, padding: 22, ...cardShadow },
   label: { fontSize: 13, fontFamily: FONT.bold, color: C.muted, marginBottom: 6 },

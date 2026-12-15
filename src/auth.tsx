@@ -32,7 +32,7 @@ type AuthValue = {
 
 const AuthContext = createContext<AuthValue | undefined>(undefined)
 
-const resetRedirect = makeRedirectUri({ scheme: 'vitalis', path: 'auth/callback' })
+const resetRedirect = makeRedirectUri({ scheme: 'solace', path: 'auth/callback' })
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
@@ -99,7 +99,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       // Native: open the provider in an in-app browser, then capture the
       // redirect back to our scheme and establish the session manually.
-      const redirectTo = makeRedirectUri({ scheme: 'vitalis', path: 'auth/callback' })
+      const redirectTo = makeRedirectUri({ scheme: 'solace', path: 'auth/callback' })
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider,
         options: { redirectTo, skipBrowserRedirect: true },

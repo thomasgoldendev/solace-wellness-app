@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ScrollView, View, Text, Pressable, TextInput, StyleSheet, ActivityIndicator, KeyboardTypeOptions, Linking, Platform } from 'react-native'
+import { ScrollView, View, Text, Pressable, TextInput, StyleSheet, ActivityIndicator, KeyboardTypeOptions } from 'react-native'
 import { cardShadow, FONT, type Palette } from '../theme'
 import { useColors } from '../useColors'
 import { Header, PrimaryButton } from '../ui'
@@ -129,7 +129,7 @@ export default function Profile() {
 
       {plus ? (
         <View style={[s.plusCard, { borderColor: C.secondary }]}>
-          <Text style={s.plusTitle}>⭐ Vitalis Plus</Text>
+          <Text style={s.plusTitle}>⭐ Solace Plus</Text>
           <Text style={s.plusBody}>You’re a Plus member — unlimited habits & AI insights. Thank you!</Text>
           <Pressable onPress={() => setPlus(false)} hitSlop={6}>
             <Text style={{ color: C.muted, fontSize: 12, marginTop: 10, fontFamily: FONT.medium }}>Switch back to Free (testing)</Text>
@@ -137,8 +137,8 @@ export default function Profile() {
         </View>
       ) : (
         <Pressable style={[s.plusCard, { borderColor: C.secondary }]} onPress={openPaywall}
-          accessibilityRole="button" accessibilityLabel="Upgrade to Vitalis Plus">
-          <Text style={s.plusTitle}>⭐ Upgrade to Vitalis Plus</Text>
+          accessibilityRole="button" accessibilityLabel="Upgrade to Solace Plus">
+          <Text style={s.plusTitle}>⭐ Upgrade to Solace Plus</Text>
           <Text style={s.plusBody}>Unlimited habits, unlimited AI insights, advanced trends & more.</Text>
           <Text style={{ color: C.primary, fontSize: 14, fontFamily: FONT.bold, marginTop: 10 }}>See what’s included →</Text>
         </Pressable>
@@ -192,7 +192,7 @@ function EditProfile({ onBack }: { onBack: () => void }) {
       <SubHeader title="Edit Profile" onBack={onBack} />
       <View style={s.card2}>
         <Field label="Display name" value={name} onChangeText={setName} placeholder="Your name" />
-        <Field label="Location (city / region)" value={loc} onChangeText={setLoc} placeholder="e.g. Lusaka" />
+        <Field label="Location (city / region)" value={loc} onChangeText={setLoc} placeholder="e.g. City or region" />
         <Text style={s.label}>Climate</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           {CLIMATES.map((c) => (
@@ -306,7 +306,6 @@ function PrivacyScreen({ onBack, onClear, onSeed, onDeleteAccount, hasAccount, c
           {delErr ? <Text style={{ color: C.error, fontFamily: FONT.medium, fontSize: 13, marginTop: 10 }}>{delErr}</Text> : null}
           <Text style={{ color: C.muted, fontSize: 12, marginTop: 12, fontFamily: FONT.medium }}>
             Permanently deletes your account and all associated data (habits, profile, insights). This cannot be undone.
-            You can also request deletion at siddiqui21shifa@gmail.com.
           </Text>
         </>
       )}
@@ -386,12 +385,6 @@ function HelpScreen({ onBack }: { onBack: () => void }) {
   const s = makeStyles(C)
   const [open, setOpen] = useState<number | null>(null)
 
-  const mail = (subject: string) => {
-    const body = `\n\n---\nApp: Vitalis v${APP_VERSION}\nPlatform: ${Platform.OS} ${Platform.Version}`
-    const url = `mailto:siddiqui21shifa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    Linking.openURL(url).catch(() => {})
-  }
-
   return (
     <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
       <SubHeader title="Help & FAQ" onBack={onBack} />
@@ -409,12 +402,8 @@ function HelpScreen({ onBack }: { onBack: () => void }) {
         ))}
       </View>
 
-      <Text style={s.section}>Still need help?</Text>
-      <PrimaryButton label="Contact support" onPress={() => mail('Vitalis — Support request')} variant="ghost" />
-      <View style={{ height: 10 }} />
-      <PrimaryButton label="Report a bug" onPress={() => mail('Vitalis — Bug report')} variant="ghost" />
-      <Text style={{ color: C.muted, fontSize: 12, marginTop: 12, fontFamily: FONT.medium, textAlign: 'center' }}>
-        Vitalis v{APP_VERSION} · siddiqui21shifa@gmail.com
+      <Text style={{ color: C.muted, fontSize: 12, marginTop: 20, fontFamily: FONT.medium, textAlign: 'center' }}>
+        Solace v{APP_VERSION}
       </Text>
     </ScrollView>
   )

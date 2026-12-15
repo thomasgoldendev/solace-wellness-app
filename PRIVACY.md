@@ -1,11 +1,11 @@
-# Privacy Policy — Vitalis
+# Privacy Policy — Solace
 
 _Last updated: 30 June 2026_
 
-Vitalis ("we", "us", the "app") is a personal wellness and habit-tracking app. This policy explains what we collect, why, and your rights. We designed Vitalis to collect as little as possible.
+Solace ("we", "us", the "app") is a personal wellness and habit-tracking app. This policy explains what we collect, why, and your rights. We designed Solace to collect as little as possible.
 
 ## Who we are
-Vitalis is developed by Alshifa Siddiqui. Contact: **siddiqui21shifa@gmail.com**.
+Solace is an independent personal wellness and habit-tracking application.
 
 ## What we collect
 - **Account data** — your email address and an encrypted password (handled by our authentication provider, Supabase). If you sign in with Google, we receive your email and basic profile from Google.
@@ -25,23 +25,20 @@ We do **not** sell your data, show ads, or use third-party advertising trackers.
 - Sub-processors: **Supabase** (database, auth, hosting) and **Anthropic** (AI insight generation). Each processes data only to provide their service.
 
 ## Health data
-Vitalis provides **general wellness information only — not medical advice**, and is not a medical device. Health-profile values you enter are treated as sensitive and protected the same way as the rest of your data.
+Solace provides **general wellness information only — not medical advice**, and is not a medical device. Health-profile values you enter are treated as sensitive and protected the same way as the rest of your data.
 
 ## Your rights
 - **Access / export** — you can export your data from within the app (Profile → Privacy & data).
-- **Delete** — you can delete all your habit data in-app, and request full account deletion (Profile → Privacy & data, or email us). We will delete your account and associated data.
+- **Delete** — you can delete all your habit data or permanently delete your account directly in-app (Profile → Privacy & data).
 - **Withdraw consent** — stop using the app and delete your account at any time.
 
-Depending on your region (e.g. EU/UK GDPR, California CCPA), you may have additional rights to access, correct, or erase your data; contact us to exercise them.
+Depending on your region (e.g. EU/UK GDPR, California CCPA), you may have additional rights to access, correct, or erase your data using the in-app data export and deletion controls.
 
 ## Data retention
 We keep your data while your account is active. When you delete your account, we remove your personal data from our active systems.
 
 ## Children
-Vitalis is not directed to children under 13 (or the minimum age in your country). We do not knowingly collect data from children.
+Solace is not directed to children under 13 (or the minimum age in your country). We do not knowingly collect data from children.
 
 ## Changes
-We may update this policy; the "Last updated" date will change. Material changes will be surfaced in the app or by email.
-
-## Contact
-Questions or requests: **siddiqui21shifa@gmail.com**.
+We may update this policy; the "Last updated" date will change. Material changes will be surfaced in the app.

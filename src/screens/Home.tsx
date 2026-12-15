@@ -76,7 +76,7 @@ export default function Home() {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={C.primary} colors={[C.primary]} />}>
       <View style={[s.rowBetween, { marginBottom: 18 }]}>
         <View>
-          <Text style={{ color: C.muted, fontSize: 14 }}>{greeting()} 🌿</Text>
+          <Text style={{ color: C.muted, fontSize: 14 }}>{greeting()} ☀️</Text>
           <Text style={s.h1}>{name}</Text>
         </View>
         <View style={s.avatar}><Text style={{ color: C.white, fontSize: 18, fontWeight: '700' }}>{name[0].toUpperCase()}</Text></View>
@@ -152,7 +152,7 @@ export default function Home() {
       <View style={{ gap: 10 }}>
         {todays.map((h) => <HabitRow key={h.id} habit={h} onToggle={toggle} />)}
         {total === 0 && habits.length === 0 && <EmptyState emoji="🌱" title="No habits yet" subtitle="Head to the Habits tab to plant your first one." />}
-        {total === 0 && habits.length > 0 && <EmptyState emoji="🌿" title="Nothing scheduled today" subtitle="Enjoy the rest — your other habits will be back on their days." />}
+        {total === 0 && habits.length > 0 && <EmptyState emoji="🌅" title="Nothing scheduled today" subtitle="Enjoy the rest — your other habits will be back on their days." />}
       </View>
     </ScrollView>
   )
@@ -170,7 +170,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   growthName: { fontFamily: FONT.display, fontSize: 18, color: C.forest },
   growthTrack: { height: 8, borderRadius: 4, backgroundColor: C.lightmint, marginTop: 8, overflow: 'hidden' },
   growthFill: { height: 8, borderRadius: 4, backgroundColor: C.secondary },
-  tip: { flexDirection: 'row', gap: 12, backgroundColor: C.lightmint, borderColor: 'rgba(82,183,136,0.3)', borderWidth: 1, borderRadius: 18, padding: 16, marginTop: 18, marginBottom: 22 },
+  tip: { flexDirection: 'row', gap: 12, backgroundColor: C.lightmint, borderColor: 'rgba(224,113,72,0.3)', borderWidth: 1, borderRadius: 18, padding: 16, marginTop: 18, marginBottom: 22 },
   tipLabel: { fontSize: 11, fontFamily: FONT.bold, letterSpacing: 0.5, color: C.mid },
   risk: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: 'rgba(244,162,97,0.14)', borderColor: 'rgba(244,162,97,0.4)', borderWidth: 1, borderRadius: 18, padding: 16, marginTop: 16 },
   riskLabel: { fontSize: 11, fontFamily: FONT.bold, letterSpacing: 0.5, color: C.warmgold },

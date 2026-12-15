@@ -72,7 +72,7 @@ export default function Habits() {
           {cats.map((c) => <Chip key={c} label={c} active={filter === c} onPress={() => setFilter(c)} />)}
         </ScrollView>
         {!plus && (
-          <Pressable onPress={openPaywall} style={s.planBar} accessibilityRole="button" accessibilityLabel="Upgrade to Vitalis Plus">
+          <Pressable onPress={openPaywall} style={s.planBar} accessibilityRole="button" accessibilityLabel="Upgrade to Solace Plus">
             <Text style={{ color: C.mid, fontSize: 12.5, fontFamily: FONT.medium }}>
               Free plan · {activeCount}/{FREE_HABIT_LIMIT} habits
             </Text>
@@ -81,7 +81,7 @@ export default function Habits() {
         )}
         <View style={{ gap: 10 }}>
           {shown.map((h) => <HabitRow key={h.id} habit={h} onToggle={toggle} onLongPress={openEdit} />)}
-          {shown.length === 0 && <EmptyState emoji="🌿" title="No habits here" subtitle="Tap the + button to add your first habit." />}
+          {shown.length === 0 && <EmptyState emoji="🌅" title="No habits here" subtitle="Tap the + button to add your first habit." />}
         </View>
         {shown.length > 0 && <Text style={{ color: C.muted, fontSize: 12, textAlign: 'center', marginTop: 16 }}>Tip: tap for details · tap ○ to check in · long-press to edit</Text>}
       </ScrollView>

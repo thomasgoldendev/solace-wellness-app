@@ -1,6 +1,6 @@
-# Vitalis — Architecture & Operations
+# Solace — Architecture & Operations
 
-How Vitalis is built, how it scales, how it's operated, and — just as important —
+How Solace is built, how it scales, how it's operated, and — just as important —
 what was **deliberately not built** and why. Written so a reviewer can see the
 engineering reasoning, not just the features.
 
@@ -97,7 +97,7 @@ SQL, logs, and auth settings are all there. Building a custom admin dashboard fo
 a single-maintainer app would duplicate that for no gain, so it's intentionally
 not built.
 
-## Payments (Vitalis Plus)
+## Payments (Solace Plus)
 
 Premium is **scaffolded and gated**, with billing intentionally deferred:
 

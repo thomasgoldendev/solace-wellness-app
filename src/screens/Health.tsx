@@ -169,7 +169,7 @@ export default function Health() {
 
       <View style={s.note}>
         <Text style={{ color: C.muted, fontSize: 13, lineHeight: 19 }}>
-          ⚠️  Vitalis offers general wellness information only — not medical advice. Always consult a qualified healthcare professional.
+          ⚠️  Solace offers general wellness information only — not medical advice. Always consult a qualified healthcare professional.
         </Text>
       </View>
     </ScrollView>
@@ -181,7 +181,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   workoutCard: { backgroundColor: C.card, borderRadius: 18, padding: 16, marginTop: 16, ...cardShadow },
   pillChip: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 999 },
   minChip: { paddingHorizontal: 16, paddingVertical: 7, borderRadius: 999, borderWidth: 1 },
-  aiCard: { flexDirection: 'row', gap: 12, backgroundColor: C.lightmint, borderRadius: 18, padding: 16, marginTop: 16, borderWidth: 1, borderColor: 'rgba(82,183,136,0.3)' },
+  aiCard: { flexDirection: 'row', gap: 12, backgroundColor: C.lightmint, borderRadius: 18, padding: 16, marginTop: 16, borderWidth: 1, borderColor: 'rgba(224,113,72,0.3)' },
   checkbox: { width: 20, height: 20, borderRadius: 6, borderWidth: 2, borderColor: C.mid, alignItems: 'center', justifyContent: 'center' },
   historyCard: { backgroundColor: C.card, borderRadius: 18, padding: 16, marginTop: 16, ...cardShadow },
   note: { backgroundColor: C.card, borderRadius: 16, padding: 16, marginTop: 16, ...cardShadow },

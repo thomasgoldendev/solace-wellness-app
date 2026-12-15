@@ -20,7 +20,7 @@ describe('exportData', () => {
     // The shared message must be valid JSON carrying the user's data.
     const arg = spy.mock.calls[0][0] as { message: string }
     const parsed = JSON.parse(arg.message)
-    expect(parsed.app).toBe('Vitalis')
+    expect(parsed.app).toBe('Solace')
     expect(parsed.profileName).toBe('Sam')
     expect(parsed.goals).toEqual(['Fitness'])
     expect(Array.isArray(parsed.habits)).toBe(true)

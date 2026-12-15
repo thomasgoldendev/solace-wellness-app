@@ -1,7 +1,7 @@
-// Vitalis — AI wellness insight (Supabase Edge Function)
+// Solace — AI wellness insight (Supabase Edge Function)
 // Calls Claude server-side so the API key never ships in the app.
 // Deploy: supabase functions deploy ai-insight
-// Secret:  supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
+// Secret:  supabase secrets set ANTHROPIC_API_KEY=<YOUR_ANTHROPIC_API_KEY>
 // Requires the ai_usage table (see supabase/schema.sql) for the daily quota.
 import Anthropic from "npm:@anthropic-ai/sdk"
 import { createClient } from "npm:@supabase/supabase-js@2"
@@ -129,7 +129,7 @@ Deno.serve(async (req) => {
       model: fast ? MODEL_FAST : MODEL_QUALITY,
       max_tokens: 400,
       system:
-        "You are a warm, personal wellness coach inside the Vitalis habit app. " +
+        "You are a warm, personal wellness coach inside the Solace habit app. " +
         "Write a short insight (under 100 words), plain text, no markdown headings. Follow these rules:\n" +
         "1. Be SPECIFIC — name their strongest habit/streak as their anchor to protect, and gently name one that needs attention.\n" +
         "2. If a habit's streak recently broke, do NOT scold — acknowledge it kindly and give ONE tiny step to restart.\n" +

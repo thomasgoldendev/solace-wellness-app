@@ -2,15 +2,15 @@ import { useState } from 'react'
 import { View, Text, Pressable, StyleSheet, ScrollView } from 'react-native'
 import { FONT, type Palette } from '../theme'
 import { useColors } from '../useColors'
-import { Lotus } from '../Lotus'
+import { SolaceEmblem } from '../SolaceMark'
 import { PrimaryButton } from '../ui'
 import { useStore } from '../store'
 import { PLUS_BENEFITS, PLUS_PRICE } from '../premium'
 
 const SLIDES = [
-  { lotus: true, emoji: '', title: 'Welcome to Vitalis', body: 'Build lasting habits and grow a little, every single day.' },
-  { lotus: false, emoji: '🔥', title: 'Build your streaks', body: 'Check in daily, watch your streaks grow, and earn badges along the way.' },
-  { lotus: false, emoji: '🤖', title: 'AI wellness coach', body: 'Get private, AI-powered insights tailored to your habits — secure by design.' },
+  { emblem: true, emoji: '', title: 'Welcome to Solace', body: 'Build lasting habits and rise a little stronger, every single day.' },
+  { emblem: false, emoji: '🔥', title: 'Build your streaks', body: 'Check in daily, watch your streaks grow, and earn badges along the way.' },
+  { emblem: false, emoji: '🤖', title: 'AI wellness coach', body: 'Get private, AI-powered insights tailored to your habits — secure by design.' },
 ]
 
 const GOALS = [
@@ -43,8 +43,8 @@ export default function Onboarding() {
           <Text style={{ color: C.muted, fontFamily: FONT.semibold }}>Skip</Text>
         </Pressable>
         <View style={s.center}>
-          {slide.lotus
-            ? <Lotus size={150} color={C.secondary} />
+          {slide.emblem
+            ? <SolaceEmblem size={150} color={C.secondary} />
             : <View style={s.iconCircle}><Text style={{ fontSize: 60 }}>{slide.emoji}</Text></View>}
           <Text style={s.title}>{slide.title}</Text>
           <Text style={s.body}>{slide.body}</Text>
@@ -92,7 +92,7 @@ export default function Onboarding() {
       <ScrollView contentContainerStyle={{ paddingTop: 20 }} showsVerticalScrollIndicator={false}>
         <View style={{ alignItems: 'center' }}>
           <View style={s.iconCircle}><Text style={{ fontSize: 56 }}>⭐</Text></View>
-          <Text style={[s.title, { marginTop: 20 }]}>Go further with Vitalis Plus</Text>
+          <Text style={[s.title, { marginTop: 20 }]}>Go further with Solace Plus</Text>
           <Text style={[s.body, { marginBottom: 20 }]}>You’re all set{selected.length ? ` for ${selected.slice(0, 3).join(', ')}` : ''} — Plus unlocks the full experience.</Text>
         </View>
         <View style={s.plusCard}>
@@ -106,7 +106,7 @@ export default function Onboarding() {
         <Text style={s.plusPrice}>{PLUS_PRICE}</Text>
       </ScrollView>
       <View style={{ paddingBottom: 8, gap: 10 }}>
-        <PrimaryButton label="See Vitalis Plus" onPress={() => finish(true)} />
+        <PrimaryButton label="See Solace Plus" onPress={() => finish(true)} />
         <PrimaryButton label="Start free" onPress={() => finish(false)} variant="ghost" />
       </View>
     </View>

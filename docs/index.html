@@ -3,49 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalis — Habit &amp; Wellness</title>
+<title>Solace — Habit &amp; Wellness</title>
 <style>
-  :root { --forest:#1B4332; --primary:#2D6A4F; --mint:#52B788; --light:#D8F3DC; --ink:#1B2B22; --muted:#5B6B62; --canvas:#F5FBF7; }
+  :root { --navy:#131B2E; --primary:#C85A32; --accent:#E07148; --light:#FBEAE2; --ink:#1C2436; --muted:#6B7387; --canvas:#FDFBF8; }
   * { box-sizing: border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--canvas); line-height:1.6; }
   .wrap { max-width:720px; margin:0 auto; padding:48px 24px 64px; }
-  .logo { width:76px; height:76px; border-radius:24px; background:var(--light); display:flex; align-items:center; justify-content:center; font-size:38px; }
-  h1 { font-size:34px; color:var(--forest); margin:20px 0 4px; }
+  .logo { width:76px; height:76px; border-radius:22px; background:linear-gradient(135deg,#1E2B48,#0F172A); display:flex; align-items:center; justify-content:center; }
+  h1 { font-size:34px; color:var(--navy); margin:20px 0 4px; }
   .tag { color:var(--muted); font-size:16px; margin:0 0 32px; }
-  .card { background:#fff; border:1px solid #e3efe8; border-radius:20px; padding:24px; margin:16px 0; box-shadow:0 6px 24px rgba(27,67,50,0.06); }
+  .card { background:#fff; border:1px solid #f0e3dc; border-radius:20px; padding:24px; margin:16px 0; box-shadow:0 6px 24px rgba(19,27,46,0.06); }
   .card h2 { margin:0 0 6px; color:var(--primary); font-size:20px; }
   .card p { margin:0 0 14px; color:var(--muted); }
   a.btn { display:inline-block; text-decoration:none; color:#fff; background:var(--primary); padding:10px 20px; border-radius:12px; font-weight:600; font-size:15px; }
-  a.btn:hover { background:var(--forest); }
+  a.btn:hover { background:var(--navy); }
   footer { color:var(--muted); font-size:14px; margin-top:32px; text-align:center; }
   footer a { color:var(--primary); }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="logo">🌿</div>
-    <h1>Vitalis</h1>
-    <p class="tag">Build habits, feel your best. A calm habit &amp; wellness tracker.</p>
+    <div class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="sun" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#FFD08A"/><stop offset="55%" stop-color="#F4A261"/><stop offset="100%" stop-color="#D9603B"/>
+          </linearGradient>
+          <clipPath id="clip"><rect x="0" y="0" width="100" height="58"/></clipPath>
+        </defs>
+        <path d="M 16 57 A 34 34 0 0 1 84 57" fill="none" stroke="#FFD08A" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>
+        <circle cx="50" cy="58" r="23" fill="url(#sun)" clip-path="url(#clip)"/>
+        <rect x="13" y="62" width="74" height="3.6" rx="1.8" fill="#FFF5EB"/>
+        <rect x="25" y="70" width="50" height="2.8" rx="1.4" fill="#F4A261"/>
+        <rect x="37" y="77" width="26" height="2.4" rx="1.2" fill="#D9603B"/>
+      </svg>
+    </div>
+    <h1>Solace</h1>
+    <p class="tag">Build habits, rise every day. A calm habit &amp; wellness tracker.</p>
 
     <div class="card">
       <h2>Privacy Policy</h2>
-      <p>What Vitalis collects, why, and your rights. We collect as little as possible — no ads, no data selling.</p>
+      <p>What Solace collects, why, and your rights. We collect as little as possible — no ads, no data selling.</p>
       <a class="btn" href="privacy.html">Read the Privacy Policy →</a>
     </div>
 
     <div class="card">
       <h2>Terms of Service</h2>
-      <p>The terms you agree to when using Vitalis, including the wellness-not-medical-advice notice.</p>
+      <p>The terms you agree to when using Solace, including the wellness-not-medical-advice notice.</p>
       <a class="btn" href="terms.html">Read the Terms →</a>
     </div>
 
-    <div class="card">
-      <h2>Support</h2>
-      <p>Questions, data requests, or account deletion? Email us.</p>
-      <a class="btn" href="mailto:siddiqui21shifa@gmail.com">siddiqui21shifa@gmail.com</a>
-    </div>
-
-    <footer>© 2026 Vitalis · Developed by Alshifa Siddiqui</footer>
+    <footer>© 2026 Solace</footer>
   </div>
 </body>
 </html>

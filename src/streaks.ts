@@ -1,4 +1,4 @@
-// Streak / completion logic — ported from the (tested) Python VitalisDB._compute_stats.
+// Streak / completion logic — ported from the (tested) Python SolaceDB._compute_stats.
 // habit_history is the single source of truth: streaks & counts are DERIVED, never stored.
 
 export type Frequency = 'daily' | 'weekly' | 'monthly'
@@ -144,7 +144,7 @@ export function habitStrength(history: string[], frequency: Frequency, days?: nu
   return Math.max(0, Math.min(100, Math.round((got / expected) * 100)))
 }
 
-// Badge rules (ported from VitalisDB._check_badges)
+// Badge rules (ported from SolaceDB._check_badges)
 export const BADGES: { icon: string; name: string; test: (s: Stats) => boolean }[] = [
   { icon: '🔥', name: 'First Flame', test: (s) => s.completedCount >= 1 },
   { icon: '⚡', name: 'Week Warrior', test: (s) => s.currentStreak >= 7 },

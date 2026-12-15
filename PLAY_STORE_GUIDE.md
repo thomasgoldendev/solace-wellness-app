@@ -1,14 +1,14 @@
-# Vitalis — Play Store Go-Live Guide (detailed)
+# Solace — Play Store Go-Live Guide (detailed)
 
 Step-by-step for the remaining launch tasks. Do them roughly in this order.
 Your privacy policy URL (needed several times):
-`https://alshifa-siddiqui.github.io/vitalis-app/privacy.html`
+`https://<your-domain>/privacy.html`
 
 ---
 
 ## B8 — Re-enable email confirmation (5 min, do first)
 
-1. Supabase dashboard → your project (`yljlaacacaexsqjfxsyt`).
+1. Supabase dashboard → your project (`<your-project-ref>`).
 2. **Authentication → Providers → Email**.
 3. Turn **Confirm email** back ON → **Save**.
 4. **Make a clean test account for Google's reviewer** (needed in B7 "App access"):
@@ -49,7 +49,7 @@ Also ready (already generated in `assets/`):
 ## B7 — Play Console forms (Data Safety + Content Rating)
 
 ### Create the app first
-Play Console → **Create app** → name `Vitalis`, **App**, **Free**, accept
+Play Console → **Create app** → name `Solace`, **App**, **Free**, accept
 declarations. Then work the **Dashboard → "Set up your app"** checklist.
 
 ### Data Safety (must match the privacy policy exactly)
@@ -57,7 +57,7 @@ declarations. Then work the **Dashboard → "Set up your app"** checklist.
 - Does your app collect or share user data? → **Yes**
 - Is all user data encrypted in transit? → **Yes** (Supabase is HTTPS/TLS)
 - Do you provide a way to request data deletion? → **Yes** (in-app: Profile →
-  Privacy & data; plus email `siddiqui21shifa@gmail.com`)
+  Privacy & data)
 
 **Data types — declare exactly these three:**
 | Data type | Collected | Shared | Optional? | Purpose |
@@ -109,12 +109,12 @@ no review) to install the real production build on your phone.
 3. Add release notes → **Save → Review → Start rollout to Internal testing**.
 4. **Testers tab →** create an email list with your own Gmail → save.
 5. Copy the **opt-in URL**, open it on your phone, "Become a tester," install
-   **Vitalis** from Play.
+   **Solace** from Play.
 
 **Smoke test (V1/V3) — verify on that install:**
 - [ ] App opens to the sign-in screen (not "demo mode") → confirms env vars baked in
 - [ ] Sign in with your confirmed account → habits load
-- [ ] **Google sign-in** completes (release build uses the `vitalis://` redirect)
+- [ ] **Google sign-in** completes (release build uses the `solace://` redirect)
 - [ ] Set a habit reminder ~2 min out → notification **actually fires** (this
       verifies the B1 channel fix)
 - [ ] **Get AI Insight** returns real text
@@ -145,9 +145,9 @@ moment your account is verified.
    it → once granted, promote the release to **Production**.
 
 **Recruiting message:**
-> Hey! I built an Android habit app, **Vitalis**, and need testers to launch it
+> Hey! I built an Android habit app, **Solace**, and need testers to launch it
 > on the Play Store. 2 minutes: reply with the Gmail on your phone, I'll send a
-> link — tap it, tap "Become a tester," install Vitalis from Google Play, and
+> link — tap it, tap "Become a tester," install Solace from Google Play, and
 > just keep it installed ~2 weeks. Huge help! 🙏
 
 ---

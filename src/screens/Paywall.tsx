@@ -1,6 +1,7 @@
 import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native'
 import { cardShadow, FONT, type Palette } from '../theme'
 import { useColors } from '../useColors'
+import { SolaceMark } from '../SolaceMark'
 import { PrimaryButton } from '../ui'
 import { useStore } from '../store'
 import { PLUS_BENEFITS, PLUS_PRICE } from '../premium'
@@ -28,8 +29,8 @@ export default function Paywall() {
         </Pressable>
       </View>
       <ScrollView contentContainerStyle={{ padding: 24, paddingTop: 4 }} showsVerticalScrollIndicator={false}>
-        <View style={s.badge}><Text style={{ fontSize: 34 }}>🌿</Text></View>
-        <Text style={s.title}>Vitalis Plus</Text>
+        <View style={s.badge}><SolaceMark size={48} /></View>
+        <Text style={s.title}>Solace Plus</Text>
         <Text style={s.sub}>Unlock the full experience and support the app.</Text>
 
         <View style={s.card}>
@@ -58,7 +59,7 @@ export default function Paywall() {
 const makeStyles = (C: Palette) => StyleSheet.create({
   wrap: { flex: 1, backgroundColor: C.canvas },
   topbar: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: 20, paddingTop: 16 },
-  badge: { width: 72, height: 72, borderRadius: 24, backgroundColor: C.lightmint, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
+  badge: { width: 74, height: 74, borderRadius: 24, backgroundColor: C.hero, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: FONT.display, fontSize: 28, color: C.forest, textAlign: 'center', marginTop: 14 },
   sub: { fontFamily: FONT.medium, fontSize: 14, color: C.muted, textAlign: 'center', marginTop: 6, marginBottom: 22 },
   card: { backgroundColor: C.card, borderRadius: 20, padding: 20, gap: 14, ...cardShadow },
